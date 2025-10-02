@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+
 // Color Palette
 // 0x1B3C53
 // 0x234C6A
@@ -6,22 +7,31 @@ import * as THREE from 'three';
 // 0xD2C1B6
 
 const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera( 75, window.innerWidth / window.innerHeight, 0.1, 1000 );
-
+const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
 const renderer = new THREE.WebGLRenderer();
-renderer.setSize( window.innerWidth, window.innerHeight );
-renderer.setClearColor( 0x1B3C53 ); // background color
+
+camera.position.z = 5; // initialize camera position
+
+// window resize handling
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setClearColor( 0x234C6A ); // background color
 document.body.appendChild( renderer.domElement );
 
 // cube
-const geometry = new THREE.BoxGeometry( 1, 1, 1 );
+const geometry = new THREE.BoxGeometry(1, 1, 1);
 function makeInstance(geometry, color, x) {
   const material = new THREE.MeshPhongMaterial({color});
  
   const cube = new THREE.Mesh(geometry, material);
   scene.add(cube);
  
-  cube.position.y = -x;
+  cube.position.x = x;
  
   return cube;
 }
@@ -35,11 +45,10 @@ const cubes = [
 const color = 0xFFFFFF;
 const intensity = 3;
 const light = new THREE.DirectionalLight(color, intensity);
-light.position.set(-1, 2, 4);
+light.position.set(0, 0, 5);
 scene.add(light);
 
-camera.position.z = 5;
-
+// render loop 
 function render(time) {
     time *= 0.001;
 
@@ -51,4 +60,4 @@ function render(time) {
     });
     renderer.render( scene, camera );
 }
-renderer.setAnimationLoop( render );
+renderer.setAnimationLoop(render);
